@@ -16,10 +16,21 @@ def output_path():
     return os.path.join("output", "entry.txt")
 
 
+def validate(line):
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not line.strip():
+        raise ValueError("entry must not be empty")
+    if len(line) > 200:
+        raise ValueError(f"entry is {len(line)} chars, limit is 200")
+    return line
+
+
 def main():
+    line = validate(LINE)
     path = output_path()
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
